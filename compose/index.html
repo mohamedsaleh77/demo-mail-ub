@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>New message | Demo Mail</title>
+  <link rel="stylesheet" href="/demo-mail-ub/assets/style.css">
+  <script src="/demo-mail-ub/assets/app.js"></script>
+  <script>var __session = DemoMail.requireSession();</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/demo-mail-ub/inbox/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Demo Mail</a>
+    <div class="who"><span class="addr" data-who id="signed-in-as"></span><span class="avatar" data-avatar></span></div>
+  </header>
+  <div class="shell">
+    <nav class="sidenav" aria-label="Mailbox">
+      <div class="compose-link"><a class="btn block" href="/demo-mail-ub/compose/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> New message</a></div>
+      <ul>
+          <li><a href="/demo-mail-ub/inbox/" id="nav-inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span><span class="count" id="inbox-count">5</span></a></li>
+          <li><a href="/demo-mail-ub/sent/" id="nav-sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Sent</span></a></li>
+          <li><a href="/demo-mail-ub/compose/" class="active" id="nav-compose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Compose</span></a></li>
+          <li><a href="/demo-mail-ub/logout/" id="nav-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Log out</span></a></li>
+      </ul>
+    </nav>
+    <main class="main">
+      <h1>New message</h1>
+      <div class="compose-card">
+        <div id="banner" class="alert hidden" role="status"></div>
+        <form id="compose-form" novalidate>
+          <div class="field">
+            <label for="to">To</label>
+            <input type="email" id="to" name="to" placeholder="name@example.test" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cc">Cc</label>
+            <input type="text" id="cc" name="cc" placeholder="Optional" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="body">Message</label>
+            <textarea id="body" name="body"></textarea>
+          </div>
+          <div class="compose-actions">
+            <button type="submit" id="send" class="btn">Send</button>
+            <a class="btn secondary" href="/demo-mail-ub/inbox/">Discard</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      if (!__session) return;
+      DemoMail.fillWho(__session);
+      var form = document.getElementById("compose-form");
+      var banner = document.getElementById("banner");
+      function show(kind, text) {
+        banner.className = "alert " + kind;
+        banner.textContent = text;
+      }
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var to = document.getElementById("to").value.trim();
+        var cc = document.getElementById("cc").value.trim();
+        var subject = document.getElementById("subject").value.trim();
+        var body = document.getElementById("body").value;
+        if (!to) { show("error", "Please add at least one recipient in To."); document.getElementById("to").focus(); return; }
+        if (!subject) { show("error", "Please add a subject."); document.getElementById("subject").focus(); return; }
+        var now = new Date();
+        DemoMail.addSent({
+          id: "s" + now.getTime(),
+          from: __session.email,
+          to: to,
+          cc: cc,
+          subject: subject,
+          body: body,
+          sentAt: now.toISOString(),
+          time: DemoMail.fmtDateTime(now)
+        });
+        show("success", "Message sent at " + DemoMail.fmtTime(now));
+        document.getElementById("send").disabled = true;
+        setTimeout(function () { window.location.href = "/demo-mail-ub/sent/"; }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>

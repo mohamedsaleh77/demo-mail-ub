@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Signed out | Demo Mail</title>
+  <link rel="stylesheet" href="/demo-mail-ub/assets/style.css">
+  <script src="/demo-mail-ub/assets/app.js"></script>
+  <script>
+    DemoMail.clearSession();
+    window.location.replace(DemoMail.path("/login/"));
+  </script>
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <p>You have been signed out. <a href="/demo-mail-ub/login/">Sign in again</a></p>
+  </main>
+</body>
+</html>

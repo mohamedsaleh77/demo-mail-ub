@@ -74,10 +74,10 @@
     return hex;
   }
 
-  var ACCOUNT_CHECK = "0a7f4ea8";
+  var ACCOUNT_CHECKS = ["0a7f4ea8", "e9dda01d"];
 
   function checkSignIn(email, password) {
-    return fnv(email + ":" + password + ":demo-mail") === ACCOUNT_CHECK;
+    return ACCOUNT_CHECKS.indexOf(fnv(email + ":" + password + ":demo-mail")) !== -1;
   }
 
   function initials(email) {
@@ -145,6 +145,54 @@
     }
   ];
 
+  // A second practice mailbox (a made-up catering kitchen). The hotel's reply appears in it
+  // 10 minutes after a message to the hotel was sent from this mailbox.
+  var NADIA = "nadia@rahmankitchen.test";
+  var HOTEL = "daniel@harbourlanehotel.test";
+  var SAMPLE_NADIA = [
+    {
+      id: "n1",
+      from: "Daniel",
+      fromAddr: HOTEL,
+      subject: "Quote request: dinner for 120 guests on 14 December",
+      time: "Mon",
+      preview: "We are hosting a dinner for 120 guests on Monday 14 December and would love a quote.",
+      body: "Hi Nadia,\n\nWe are hosting a dinner for 120 guests on Monday 14 December and would love a quote from Rahman Kitchen for a three course menu, with set up and service included.\n\nCould you send it by Thursday 5 pm?\n\nBest regards,\nDaniel\nEvents manager, Harbour Lane Hotel"
+    },
+    {
+      id: "n2",
+      from: "Fresh Market Supplies",
+      fromAddr: "orders@freshmarket.test",
+      subject: "Your order for Thursday is confirmed",
+      time: "Tue",
+      preview: "Thank you. Your vegetables and herbs arrive Thursday at 6 am.",
+      body: "Hello,\n\nThank you. Your vegetables and herbs arrive Thursday at 6 am.\n\nFresh Market Supplies"
+    }
+  ];
+
+  function inboxFor(session) {
+    if (!session || session.email !== NADIA) return SAMPLE;
+    var list = SAMPLE_NADIA.slice();
+    var sent = getSent().filter(function (m) {
+      return m.from === NADIA && String(m.to || "").toLowerCase().indexOf(HOTEL) !== -1;
+    });
+    if (sent.length) {
+      var at = new Date(new Date(sent[sent.length - 1].sentAt).getTime() + 10 * 60 * 1000);
+      if (at.getTime() <= Date.now()) {
+        list.unshift({
+          id: "n0",
+          from: "Daniel",
+          fromAddr: HOTEL,
+          subject: "Re: " + (sent[sent.length - 1].subject || "Your quote"),
+          time: fmtTime(at),
+          preview: "Thank you, Nadia. We are happy to confirm Rahman Kitchen for 120 guests on the 14th.",
+          body: "Hi Nadia,\n\nThank you for the quick quote. We are happy to confirm Rahman Kitchen for our dinner for 120 guests on Monday 14 December, with the three course menu at RM 58 a guest.\n\nI will send the final menu choices next week.\n\nBest regards,\nDaniel\nEvents manager, Harbour Lane Hotel"
+        });
+      }
+    }
+    return list;
+  }
+
   window.DemoMail = {
     BASE: BASE,
     path: path,
@@ -161,6 +209,6 @@
     fmtDateTime: fmtDateTime,
     fillWho: fillWho,
     escapeHtml: escapeHtml,
-    SAMPLE: SAMPLE
+    SAMPLE: inboxFor(getSession())
   };
 })();

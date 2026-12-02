@@ -157,7 +157,7 @@
       subject: "Quote request: dinner for 120 guests on 14 December",
       time: "Mon",
       preview: "We are hosting a dinner for 120 guests on Monday 14 December and would love a quote.",
-      body: "Hi Nadia,\n\nWe are hosting a dinner for 120 guests on Monday 14 December and would love a quote from Rahman Kitchen for a three course menu, with set up and service included.\n\nCould you send it by Thursday 5 pm?\n\nBest regards,\nDaniel\nEvents manager, Harbour Lane Hotel"
+      body: "Hi Nadia,\n\nWe are hosting a dinner for 120 guests on Monday 14 December and would love a quote from Rahman Kitchen for a three course menu, with set up and service included.\n\nCould you send it by Wednesday 5 pm?\n\nBest regards,\nDaniel\nEvents manager, Harbour Lane Hotel"
     },
     {
       id: "n2",
